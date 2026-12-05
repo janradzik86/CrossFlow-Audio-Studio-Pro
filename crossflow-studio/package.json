@@ -1,0 +1,14 @@
+{
+  "name": "crossflow-audio-studio-pro",
+  "version": "1.0.0",
+  "description": "CrossFlow Audio Studio Pro — 23rd-Century Professional DAW, 32-bit Float DSP Engine & CrossFlow Audio Intelligence",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node tests/run_tests.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

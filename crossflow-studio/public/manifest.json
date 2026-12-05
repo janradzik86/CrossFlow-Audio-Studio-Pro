@@ -1,0 +1,17 @@
+{
+  "name": "CrossFlow Audio Studio Pro — Platinum VIP",
+  "short_name": "CrossFlow Pro",
+  "description": "23rd-Century Polish Patriotic DAW, 32-bit Float DSP Engine & CrossFlow Audio Intelligence",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06070c",
+  "theme_color": "#dc143c",
+  "icons": [
+    {
+      "src": "/assets/hussar-wolf.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

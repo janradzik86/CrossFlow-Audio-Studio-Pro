@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#dc143c" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>CrossFlow Audio Studio Pro — 23rd-Century Polish Patriotic DAW</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="patriotic-ribbon"></div>
+
+  <header class="topbar">
+    <div class="brand-group">
+      <button id="toggleSidebarBtn" class="btn" title="Menu Modułów">☰ 60</button>
+      <div class="emblem-badge" title="Czarne Wilki Prawdy — Wojan Edition • Barwy Narodowe, Godło i Kotwica PW">
+        <img src="/assets/hussar-wolf.png" alt="Czarne Wilki Prawdy — Husaria" class="crest-avatar" />
+        <!-- Stylized Futuristic White Eagle Crest (Godło) -->
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-label="Godło">
+          <path d="M32 6L37 15L46 11L42 22L56 20L46 32L54 41L40 40L36 55L32 47L28 55L24 40L10 41L18 32L8 20L22 22L18 11L27 15L32 6Z" fill="#FFFFFF" stroke="#D4AF37" stroke-width="2"/>
+          <path d="M27 10L32 4L37 10" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <!-- Kotwica Polski Walczącej (PW) -->
+        <svg width="20" height="24" viewBox="0 0 48 64" fill="none" aria-label="Kotwica Polski Walczącej">
+          <path d="M24 8V52M24 8H34C39 8 42 12 42 16C42 20 39 24 34 24H24M10 38C10 47 16 54 24 54C32 54 38 47 38 38" stroke="#DC143C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7 41L10 36L14 41M34 41L38 36L41 41" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-title">
+        <h1>CROSSFLOW AUDIO STUDIO PRO</h1>
+        <span>CZARNE WILKI PRAWDY • WOJAN EDITION • 32-BIT FLOAT</span>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="mode-pills" id="modePills">
+        <button class="mode-pill" data-mode="quick">Quick</button>
+        <button class="mode-pill active" data-mode="pro">Professional</button>
+        <button class="mode-pill" data-mode="lab">Laboratory</button>
+        <button class="mode-pill" data-mode="live">Live</button>
+        <button class="mode-pill" data-mode="ai">AI Assistant</button>
+      </div>
+      <button id="turboGpuBtn" class="btn btn-primary" title="Turbo GPU Compute (Desktop & Smartphone)">⚡ TURBO GPU</button>
+      <button id="langToggleBtn" class="btn btn-gold">🇵🇱 PL / EN</button>
+      <button id="saveProjectBtn" class="btn">💾 Zapisz</button>
+    </div>
+  </header>
+
+  <div class="studio-shell">
+    <!-- Collapsible & Pinnable 60-Module Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-hero">
+        <img src="/assets/wojan-wolf.png" alt="Czarne Wilki Prawdy — Wojan" class="sidebar-hero-img" />
+        <div class="sidebar-hero-caption">
+          <strong>CZARNE WILKI PRAWDY</strong>
+          <span>WOJAN COMMAND EDITION</span>
+        </div>
+      </div>
+      <div class="sidebar-head">
+        <div style="display:flex; gap:6px;">
+          <input id="moduleSearch" class="search-input" placeholder="Szukaj wśród 60 modułów..." />
+          <button id="pinSidebarBtn" class="btn" title="Przypnij / Odepnij">📌</button>
+        </div>
+        <div style="display:flex; gap:6px; font-size:0.72rem; color:var(--muted);">
+          <span id="favCountLabel">★ Ulubione: 0</span>
+          <span>•</span>
+          <span id="recentCountLabel">⏱ Ostatnie: 0</span>
+        </div>
+      </div>
+      <div class="sidebar-scroll" id="sidebarList"></div>
+    </aside>
+
+    <!-- Main Studio Workspace -->
+    <main class="workspace">
+      <!-- 3D Patriotic Audio-Reactive Stage + Transport + LUFS Meters -->
+      <section class="stage-3d stage-with-art">
+        <img src="/assets/hussar-wolf.png" alt="" class="stage-art-bg" aria-hidden="true" />
+        <canvas id="canvas3d"></canvas>
+        <div class="stage-overlay">
+          <div class="transport-bar">
+            <button id="playBtn" class="btn btn-primary">▶ PLAY</button>
+            <button id="stopBtn" class="btn">⏹ STOP</button>
+            <button id="quickGenBtn" class="btn btn-gold">⚡ Generuj 32-bit WAV</button>
+            <button id="openDjConsoleBtn" class="btn">🎧 Konsola DJ (2 Decki)</button>
+            <button id="openFlRackBtn" class="btn">🎹 FL Channel Rack</button>
+            <button id="openHardwareBtn" class="btn">🔌 Sprzęt (BT/Wi-Fi/USB/Jack)</button>
+            <button id="openStreamBtn" class="btn">📡 OBS / FTP Stream</button>
+            <button id="openExportStudioBtn" class="btn">📤 Eksport + Okładka + Social</button>
+            <a id="downloadWavLink" class="btn" style="display:none;" download>⬇ Pobierz WAV</a>
+          </div>
+          <div class="meter-badges">
+            <div class="meter-badge">LUFS: <strong id="meterLufs">-14.0</strong></div>
+            <div class="meter-badge">True Peak: <strong id="meterTp">-1.0 dBTP</strong></div>
+            <div class="meter-badge">RMS: <strong id="meterRms">-15.2 dB</strong></div>
+            <div class="meter-badge">Mono: <strong id="meterMono">OK</strong></div>
+            <div class="meter-badge">Tracks: <strong id="meterTracks">8 / 64</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CrossFlow Audio Intelligence Quick Command Bar -->
+      <section class="panel">
+        <div class="panel-header" style="margin-bottom:8px;">
+          <div class="panel-title">🧠 CrossFlow Audio Intelligence (PL / EN)</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn quick-cmd" data-cmd="Zrób profesjonalny mastering tego utworu">Mastering Pro</button>
+            <button class="btn quick-cmd" data-cmd="Zmień styl muzyczny na reggae połączone z boom bapem">Reggae + Boom Bap</button>
+            <button class="btn quick-cmd" data-cmd="Wyodrębnij wokal">Wyodrębnij Wokal</button>
+            <button class="btn quick-cmd" data-cmd="Wygeneruj potężny bas">Potężny Bas</button>
+            <button class="btn quick-cmd" data-cmd="Przygotuj fragment utworu na TikTok">TikTok Cutter</button>
+          </div>
+        </div>
+        <div class="ai-bar">
+          <input id="aiCommandInput" class="input-field" style="flex:1; min-width:220px;" placeholder="Wpisz polecenie po polsku lub angielsku, np. 'Stwórz festiwalowy remix'..." />
+          <button id="aiRunBtn" class="btn btn-primary">🚀 Wykonaj AI</button>
+          <button id="openAiHubBtn" class="btn btn-gold">☁️ Hub AI (15 Platform + Failover)</button>
+        </div>
+        <div id="aiOutput" class="ai-log" style="display:none;"></div>
+      </section>
+
+      <!-- Dynamic Active Module Panel -->
+      <section id="moduleContainer" class="panel"></section>
+    </main>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

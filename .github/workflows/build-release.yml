@@ -1,0 +1,50 @@
+name: Build CrossFlow Audio Studio Pro (Windows EXE + Android APK/AAB)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - working-directory: crossflow-studio
+        run: npm install --no-audit --no-fund
+      - working-directory: crossflow-studio/packaging/windows
+        run: |
+          npm install electron electron-builder --save-dev --no-audit --no-fund
+          npm run build:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CrossFlow-Windows11-EXE-Installer
+          path: crossflow-studio/packaging/windows/dist/*.exe
+
+  build-android-apk-aab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - working-directory: crossflow-studio/packaging/android
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android --no-audit --no-fund
+          npx cap add android
+          npx cap sync android
+          cd android && ./gradlew assembleRelease bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CrossFlow-Android-APK-and-AAB
+          path: |
+            crossflow-studio/packaging/android/android/app/build/outputs/apk/release/*.apk
+            crossflow-studio/packaging/android/android/app/build/outputs/bundle/release/*.aab

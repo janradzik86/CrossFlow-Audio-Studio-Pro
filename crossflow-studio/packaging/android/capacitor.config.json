@@ -1,0 +1,14 @@
+{
+  "appId": "ai.crossflow.audiostudiopro",
+  "appName": "CrossFlow Audio Studio Pro",
+  "webDir": "../../public",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "buildOptions": {
+      "releaseType": "AAB"
+    }
+  }
+}

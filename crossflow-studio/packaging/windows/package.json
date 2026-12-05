@@ -1,0 +1,21 @@
+{
+  "name": "crossflow-audio-studio-pro-desktop",
+  "version": "1.0.0",
+  "main": "electron-main.cjs",
+  "scripts": {
+    "build:win": "electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "ai.crossflow.audiostudiopro",
+    "productName": "CrossFlow Audio Studio Pro",
+    "win": {
+      "target": ["nsis"],
+      "artifactName": "CrossFlow-Audio-Studio-Pro-Setup-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}
